@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASEKLU — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#004643; --green-dark:#002E2C; --green-mid:#005C58;
+  --green-light:#4A8A85; --white:#FAFAFA; --cream:#F2EEE4;
+  --cream-dark:#E8E2D6; --text:#1A1A18; --text-muted:rgba(0,70,67,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+::selection{background:var(--green);color:var(--white);}
+[dir="rtl"] body { font-family: 'Noto Naskh Arabic', 'DM Sans', sans-serif; }
+
+/* PROGRESS */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--green);z-index:1001;transition:width .1s;}
+
+/* LANG SWITCHER */
+.lang-bar {
+  position: fixed; top: 0; right: 0; z-index: 200;
+  display: flex; gap: 4px; padding: .6rem 1rem;
+  background: var(--green-dark);
+  border-bottom-left-radius: 8px;
+}
+.lang-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 1px;
+  padding: 5px 10px; border: 1px solid rgba(250,250,250,.15);
+  background: transparent; color: rgba(250,250,250,.5);
+  cursor: pointer; transition: all .2s; border-radius: 4px;
+}
+.lang-btn.active, .lang-btn:hover {
+  background: var(--green); color: var(--white);
+  border-color: var(--green);
+}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(242,238,228,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,70,67,.08);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green);letter-spacing:.05em;}
+.nav-sub{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--green-light);text-transform:uppercase;display:block;margin-top:2px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:12px;letter-spacing:1px;color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--green);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--green-dark);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 3rem 5rem;}
+.hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(0,92,88,.4) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,70,67,.3) 0%,transparent 40%),repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(250,250,250,.015) 40px,rgba(250,250,250,.015) 41px);}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:800px;}
+.hero-pill{display:inline-block;background:rgba(250,250,250,.08);border:1px solid rgba(250,250,250,.15);padding:6px 18px;border-radius:100px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:rgba(250,250,250,.6);text-transform:uppercase;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .3s forwards;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,9vw,7rem);font-weight:900;color:var(--white);line-height:1;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .5s forwards;}
+.hero-title em{font-style:italic;color:rgba(250,250,250,.4);}
+.hero-tifinagh{font-size:clamp(1.2rem,3vw,1.8rem);color:rgba(250,250,250,.25);letter-spacing:.5em;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .7s forwards;}
+.hero-desc{font-size:1.15rem;color:rgba(250,250,250,.55);line-height:1.8;max-width:500px;margin:0 auto 3rem;opacity:0;animation:fadeUp .8s .9s forwards;}
+.hero-scroll{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s 1.4s forwards;}
+.hero-scroll span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(250,250,250,.3);text-transform:uppercase;}
+.scroll-dot{width:6px;height:6px;border-radius:50%;background:rgba(250,250,250,.3);animation:scrollBounce 1.5s infinite;}
+@keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* SECTIONS */
+.section{padding:7rem 3rem;max-width:1100px;margin:0 auto;}
+.section-full{padding:7rem 3rem;}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--green-light);text-transform:uppercase;margin-bottom:1.5rem;}
+.chip::before{content:'';width:24px;height:1px;background:var(--green-light);}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:var(--green);line-height:1.1;margin-bottom:1.5rem;}
+h2 em{font-style:italic;color:var(--green-light);}
+.section-intro{font-size:1.1rem;color:var(--text-muted);line-height:1.8;max-width:600px;margin-bottom:4rem;}
+
+/* ARCHITECTURE */
+.arch-section{background:var(--white);}
+.arch-inner{max-width:1100px;margin:0 auto;padding:7rem 3rem;}
+.arch-tree{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:4rem;}
+.arch-root{background:var(--green);color:var(--white);padding:1rem 2.5rem;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;letter-spacing:.05em;position:relative;}
+.arch-root::after{content:'';position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:1px;height:30px;background:rgba(0,70,67,.2);}
+.arch-level1{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:100%;margin-top:30px;position:relative;}
+.arch-level1::before{content:'';position:absolute;top:-30px;left:8.33%;right:8.33%;height:1px;background:rgba(0,70,67,.2);}
+.arch-node{background:var(--cream);border:1px solid rgba(0,70,67,.12);padding:1rem;text-align:center;font-size:.9rem;font-weight:500;color:var(--green);line-height:1.4;position:relative;transition:background .2s,border-color .2s,transform .2s;}
+.arch-node:hover{background:var(--green);color:var(--white);border-color:var(--green);transform:translateY(-3px);}
+.arch-node.highlight{background:var(--green);color:var(--white);border-color:var(--green);}
+.arch-node::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:1px;height:12px;background:rgba(0,70,67,.2);}
+.arch-level2{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:66.66%;margin-top:0;position:relative;}
+.arch-level2::before{content:'';position:absolute;top:-30px;left:10%;right:10%;height:1px;background:rgba(0,70,67,.2);}
+.arch-level2-wrap{width:100%;display:flex;justify-content:center;margin-top:30px;}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.story-text p{font-size:1.1rem;color:var(--text-muted);line-height:1.85;margin-bottom:1.2rem;}
+.story-text p strong{color:var(--green);font-weight:500;}
+.story-quote{background:var(--green);color:var(--white);padding:2.5rem;font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;line-height:1.5;position:relative;}
+.story-quote::before{content:'"';font-size:5rem;color:rgba(250,250,250,.1);position:absolute;top:.5rem;left:1.5rem;font-family:'Playfair Display',serif;line-height:1;}
+.story-quote cite{display:block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(250,250,250,.5);font-style:normal;margin-top:1.5rem;text-transform:uppercase;}
+
+/* BRAND NAME */
+.name-section{background:var(--green-dark);}
+.name-inner{max-width:1100px;margin:0 auto;padding:7rem 3rem;}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem;}
+.name-big{font-family:'Playfair Display',serif;font-size:clamp(4rem,10vw,8rem);font-weight:900;color:var(--white);line-height:.9;letter-spacing:.02em;}
+.name-tifinagh-big{font-size:clamp(2rem,5vw,3.5rem);color:rgba(250,250,250,.25);letter-spacing:.4em;}
+.name-pronunciation{font-family:'Space Mono',monospace;font-size:13px;color:rgba(250,250,250,.4);letter-spacing:2px;}
+.name-facts{display:flex;flex-direction:column;gap:1.5rem;}
+.name-fact{border-left:2px solid rgba(250,250,250,.15);padding-left:1.5rem;}
+.name-fact-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(250,250,250,.3);text-transform:uppercase;margin-bottom:4px;}
+.name-fact-value{font-size:1rem;color:rgba(250,250,250,.8);line-height:1.5;}
+
+/* PERSONALITY */
+.personality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.trait-card{background:var(--white);border:1px solid rgba(0,70,67,.1);padding:2rem 1.5rem;transition:all .3s;position:relative;overflow:hidden;}
+.trait-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.trait-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,70,67,.1);}
+.trait-card:hover::after{transform:scaleX(1);}
+.trait-num{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--green-light);margin-bottom:1rem;}
+.trait-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--green);margin-bottom:.5rem;}
+.trait-kabyle{font-size:.85rem;color:var(--green-light);letter-spacing:.15em;margin-bottom:1rem;}
+.trait-desc{font-size:.95rem;color:var(--text-muted);line-height:1.7;}
+
+/* VISUAL */
+.visual-section{background:var(--cream-dark);}
+.visual-inner{max-width:1100px;margin:0 auto;padding:7rem 3rem;}
+.logo-showcase{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:3rem;margin-bottom:3rem;}
+.logo-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;height:220px;gap:1rem;position:relative;}
+.logo-label{position:absolute;bottom:1rem;left:1rem;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.5;}
+.logo-wordmark{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:.2em;}
+.color-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:3rem;}
+.color-card{border-radius:4px;overflow:hidden;border:1px solid rgba(0,70,67,.08);}
+.color-swatch{height:120px;position:relative;}
+.color-info{padding:1rem;background:var(--white);}
+.color-name{font-weight:500;color:var(--green);font-size:.9rem;margin-bottom:2px;}
+.color-role{font-size:.8rem;color:var(--text-muted);}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+.type-card{background:var(--white);padding:2.5rem;border:1px solid rgba(0,70,67,.1);}
+.type-role{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--green-light);text-transform:uppercase;margin-bottom:1.5rem;}
+.type-sample-display{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--green);line-height:1;margin-bottom:1rem;}
+.type-sample-body{font-family:'DM Sans',sans-serif;font-size:1.2rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;}
+.type-alphabet{font-size:.85rem;color:rgba(0,70,67,.3);letter-spacing:.05em;margin-top:.5rem;line-height:1.8;}
+.assets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;}
+.asset-card{background:var(--white);border:1px solid rgba(0,70,67,.1);padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1rem;transition:all .3s;}
+.asset-card:hover{background:var(--green);}
+.asset-card:hover .asset-symbol,.asset-card:hover .asset-name,.asset-card:hover .asset-meaning{color:var(--white);opacity:1;}
+.asset-symbol{font-size:2.5rem;color:var(--green);opacity:.7;letter-spacing:.1em;transition:color .3s,opacity .3s;}
+.asset-name{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;text-align:center;transition:color .3s;}
+.asset-meaning{font-size:.85rem;color:var(--text-muted);text-align:center;transition:color .3s;}
+
+/* IMAGERY */
+.imagery-section{background:var(--green-dark);}
+.imagery-inner{max-width:1100px;margin:0 auto;padding:7rem 3rem;}
+.imagery-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px;margin-top:3rem;height:420px;}
+.img-cell{position:relative;overflow:hidden;}
+.img-cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(.7) contrast(1.1);transition:transform .6s,filter .4s;}
+.img-cell:hover img{transform:scale(1.05);filter:brightness(.85) saturate(.9) contrast(1.1);}
+.img-cell-label{position:absolute;bottom:1rem;left:1rem;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(250,250,250,.7);text-transform:uppercase;}
+.imagery-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.imagery-rule{padding:1.5rem;border:1px solid rgba(250,250,250,.08);}
+.ir-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(250,250,250,.3);text-transform:uppercase;margin-bottom:.8rem;}
+.ir-text{font-size:.9rem;color:rgba(250,250,250,.6);line-height:1.6;}
+
+/* VERBAL */
+.verbal-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+.verbal-card{background:var(--white);border:1px solid rgba(0,70,67,.1);padding:2rem;}
+.verbal-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--green);margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(0,70,67,.08);}
+.verbal-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.verbal-list li{font-size:.95rem;color:var(--text-muted);padding-left:1.2rem;position:relative;line-height:1.5;}
+.verbal-list li::before{content:'—';position:absolute;left:0;color:var(--green-light);}
+.slogan-big{grid-column:span 2;background:var(--green);padding:3rem;display:flex;flex-direction:column;gap:1rem;}
+.slogan-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(250,250,250,.4);text-transform:uppercase;}
+.slogan-text{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;font-style:italic;color:var(--white);line-height:1.2;}
+.slogan-fr{font-size:1rem;color:rgba(250,250,250,.5);font-style:italic;}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.product-card{background:var(--white);border:1px solid rgba(0,70,67,.1);padding:2rem;transition:all .3s;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,70,67,.08);border-color:var(--green);}
+.product-icon{width:48px;height:48px;background:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem;}
+.product-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:.5rem;}
+.product-kabyle{font-size:.8rem;color:var(--green-light);letter-spacing:.15em;margin-bottom:.8rem;}
+.product-desc{font-size:.9rem;color:var(--text-muted);line-height:1.6;}
+.product-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem;}
+.ptag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;border:1px solid rgba(0,70,67,.15);padding:3px 10px;color:var(--text-muted);text-transform:uppercase;}
+
+/* CTA */
+.cta-section{background:var(--green);padding:8rem 3rem;text-align:center;}
+.cta-section p{font-size:1.1rem;color:rgba(250,250,250,.6);max-width:500px;margin:0 auto 3rem;line-height:1.8;}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--white);color:var(--green);padding:14px 32px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s;}
+.btn-primary:hover{background:var(--cream);}
+.btn-outline{background:transparent;color:rgba(250,250,250,.7);padding:14px 32px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(250,250,250,.2);cursor:pointer;transition:all .2s;}
+.btn-outline:hover{border-color:rgba(250,250,250,.5);color:var(--white);}
+
+/* FOOTER */
+footer{background:var(--green-dark);border-top:1px solid rgba(250,250,250,.05);padding:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-brand-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);letter-spacing:.1em;}
+.footer-tifinagh{font-size:.9rem;color:rgba(250,250,250,.2);letter-spacing:.4em;display:block;margin-top:2px;}
+footer p{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(250,250,250,.2);text-transform:uppercase;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+/* RTL */
+html[dir="rtl"] .arch-node::before,
+html[dir="rtl"] .chip::before { display: none; }
+html[dir="rtl"] .chip { flex-direction: row-reverse; }
+html[dir="rtl"] .name-fact { border-left: none; border-right: 2px solid rgba(250,250,250,.15); padding-left: 0; padding-right: 1.5rem; }
+html[dir="rtl"] .verbal-list li { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .verbal-list li::before { left: auto; right: 0; }
+html[dir="rtl"] .story-quote::before { left: auto; right: 1.5rem; }
+html[dir="rtl"] .logo-label { left: auto; right: 1rem; }
+html[dir="rtl"] .img-cell-label { left: auto; right: 1rem; }
+html[dir="rtl"] .ir-label { direction: rtl; }
+html[dir="rtl"] h2, html[dir="rtl"] p, html[dir="rtl"] .trait-desc,
+html[dir="rtl"] .product-desc, html[dir="rtl"] .ir-text,
+html[dir="rtl"] .name-fact-value { direction: rtl; text-align: right; }
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .section{padding:4rem 1.5rem;}
+  .story-grid,.name-grid,.type-grid,.verbal-grid{grid-template-columns:1fr;}
+  .personality-grid,.products-grid{grid-template-columns:1fr;}
+  .color-row{grid-template-columns:1fr 1fr;}
+  .assets-grid{grid-template-columns:1fr 1fr;}
+  .imagery-strip{grid-template-columns:1fr;height:auto;}
+  .imagery-strip .img-cell{height:200px;}
+  .imagery-rules{grid-template-columns:1fr;}
+  .slogan-big{grid-column:span 1;}
+  .logo-showcase{grid-template-columns:1fr;}
+  .arch-level1{grid-template-columns:repeat(3,1fr);}
+  .arch-level2{width:100%;grid-template-columns:repeat(3,1fr);}
+  footer{flex-direction:column;text-align:center;}
+  .lang-bar{top:auto;bottom:0;right:0;border-radius:8px 0 0 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- LANG SWITCHER -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('fr')">FR 🇫🇷</button>
+  <button class="lang-btn" onclick="setLang('en')">EN 🇬🇧</button>
+  <button class="lang-btn" onclick="setLang('ar')">AR 🇩🇿</button>
+  <button class="lang-btn" onclick="setLang('tz')">ⵣ TZ</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <span class="nav-brand">ASEKLU</span>
+    <span class="nav-sub" data-key="nav_sub">Brand Identity — ⵣ Aseklu = L'Arbre</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#story" data-key="nav_story">Histoire</a></li>
+    <li><a href="#name" data-key="nav_name">Nom</a></li>
+    <li><a href="#personality" data-key="nav_personality">Personnalité</a></li>
+    <li><a href="#visual" data-key="nav_visual">Identité Visuelle</a></li>
+    <li><a href="#verbal" data-key="nav_verbal">Verbal</a></li>
+    <li><a href="#products" data-key="nav_products">Produits</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-pill" data-key="hero_pill">Document de Brand Identity — 2025</div>
+    <h1 class="hero-title">ASEKLU<br><em data-key="hero_sub_title">Brand Identity</em></h1>
+    <div class="hero-tifinagh">ⴰⵙⴻⴽⵍⵓ</div>
+    <p class="hero-desc" data-key="hero_desc">Ce document présente l'architecture complète de la marque ASEKLU — des fondations jusqu'à l'identité visuelle, pour une cohérence parfaite sur tous les supports.</p>
+    <div class="hero-scroll">
+      <div class="scroll-dot"></div>
+      <span data-key="hero_scroll">Découvrir</span>
+    </div>
+  </div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="arch-section" id="architecture">
+  <div class="arch-inner">
+    <div class="chip">00 — <span data-key="arch_label">Architecture</span></div>
+    <h2 data-key="arch_title">Structure de la <em>marque</em></h2>
+    <p class="section-intro" data-key="arch_intro">La Brand Identity d'ASEKLU repose sur 6 piliers fondamentaux, dont l'Identité Visuelle se décompose en 5 éléments distincts.</p>
+    <div class="arch-tree reveal">
+      <div class="arch-root">ASEKLU ⵣ — <span data-key="arch_root">Brand Identity</span></div>
+      <div class="arch-level1">
+        <div class="arch-node" data-key="arch_story">Brand Story</div>
+        <div class="arch-node" data-key="arch_personality_node">Brand Personality</div>
+        <div class="arch-node" data-key="arch_name_node">Brand Name</div>
+        <div class="arch-node highlight" data-key="arch_visual_node">Visual Identity</div>
+        <div class="arch-node" data-key="arch_verbal_node">Verbal Identity</div>
+        <div class="arch-node" data-key="arch_services_node">Services / Produits</div>
+      </div>
+      <div class="arch-level2-wrap" style="position:relative;width:100%;">
+        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:30px;background:rgba(0,70,67,.2);"></div>
+        <div class="arch-level2" style="margin-top:30px;">
+          <div class="arch-node" style="background:rgba(0,70,67,.06);border-color:rgba(0,70,67,.2);" data-key="arch_logo">Logo Suite</div>
+          <div class="arch-node" style="background:rgba(0,70,67,.06);border-color:rgba(0,70,67,.2);" data-key="arch_colors">Color Palette</div>
+          <div class="arch-node" style="background:rgba(0,70,67,.06);border-color:rgba(0,70,67,.2);" data-key="arch_typo">Typography</div>
+          <div class="arch-node" style="background:rgba(0,70,67,.06);border-color:rgba(0,70,67,.2);" data-key="arch_assets">Assets & Icons</div>
+          <div class="arch-node" style="background:rgba(0,70,67,.06);border-color:rgba(0,70,67,.2);" data-key="arch_imagery">Brand Imagery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div id="story">
+  <div class="section">
+    <div class="chip reveal">01 — <span data-key="story_label">Brand Story</span></div>
+    <h2 class="reveal" data-key="story_title">L'histoire qui <em>donne vie</em> à la marque</h2>
+    <div class="story-grid">
+      <div class="story-text reveal">
+        <p data-key="story_p1">Tout a commencé dans les montagnes de Kabylie, où nos ancêtres plantaient des <strong>Aseklu</strong> — des arbres — comme marqueurs de vie, de mémoire et de territoire depuis des millénaires.</p>
+        <p data-key="story_p2">Des millénaires plus tard, nous portons cet héritage dans les rues. <strong>ASEKLU est né de cette évidence</strong> : comme un arbre, une marque grandit par ses racines. Ce que tu portes dit d'où tu viens, où tu vas, et ce qui te tient debout.</p>
+        <p data-key="story_p3">Nous sommes <strong>Imazighen — les hommes libres</strong>. Comme un arbre kabyle, nous avons des racines profondes et des branches qui s'étendent vers le ciel. ASEKLU porte cet héritage dans les rues du monde entier.</p>
+      </div>
+      <div class="story-quote reveal reveal-delay-1">
+        <span data-key="story_quote">"Aseklu n'est pas une marque. C'est un arbre que tu choisis de faire grandir."</span>
+        <cite data-key="story_cite">— Fondateurs d'ASEKLU</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND NAME -->
+<div class="name-section" id="name">
+  <div class="name-inner">
+    <div class="chip reveal" style="color:rgba(250,250,250,.4);">02 — <span data-key="name_label">Brand Name</span></div>
+    <h2 class="reveal" style="color:var(--white)" data-key="name_title">Le nom qui <em style="color:rgba(250,250,250,.35)">porte tout</em></h2>
+    <div class="name-grid">
+      <div style="display:flex;flex-direction:column;gap:1rem;" class="reveal">
+        <div class="name-big">ASEKLU</div>
+        <div class="name-tifinagh-big">ⴰⵙⴻⴽⵍⵓ</div>
+        <div class="name-pronunciation">/ a · sek · lu /</div>
+      </div>
+      <div class="name-facts reveal reveal-delay-1">
+        <div class="name-fact">
+          <div class="name-fact-label" data-key="nf_meaning_label">🌳 Signification</div>
+          <div class="name-fact-value" data-key="nf_meaning">L'arbre en Kabyle (Tamazight) — symbole de vie, racines et force</div>
+        </div>
+        <div class="name-fact">
+          <div class="name-fact-label" data-key="nf_lang_label">Langue</div>
+          <div class="name-fact-value" data-key="nf_lang">Kabyle — Tamazight — Amazigh</div>
+        </div>
+        <div class="name-fact">
+          <div class="name-fact-label" data-key="nf_genre_label">Genre</div>
+          <div class="name-fact-value" data-key="nf_genre">Masculin — mot rare et distinctif</div>
+        </div>
+        <div class="name-fact">
+          <div class="name-fact-label" data-key="nf_tifinagh_label">Écriture Tifinagh</div>
+          <div class="name-fact-value" style="font-size:1.4rem;letter-spacing:.3em;">ⴰⵙⴻⴽⵍⵓ</div>
+        </div>
+        <div class="name-fact">
+          <div class="name-fact-label" data-key="nf_why_label">Pourquoi ce nom</div>
+          <div class="name-fact-value" data-key="nf_why">Court, mémorable, universel dans son sens, cohérent avec l'ADN streetwear de la marque.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONALITY -->
+<div id="personality">
+  <div class="section">
+    <div class="chip reveal">03 — <span data-key="pers_label">Brand Personality</span></div>
+    <h2 class="reveal" data-key="pers_title">Les <em>traits</em> de caractère</h2>
+    <div class="personality-grid">
+      <div class="trait-card reveal">
+        <div class="trait-num">01</div>
+        <div class="trait-name" data-key="trait1_name">Identité</div>
+        <div class="trait-kabyle">Timmuzgha</div>
+        <p class="trait-desc" data-key="trait1_desc">Comme un arbre kabyle, ASEKLU porte ses racines Amazigh fièrement, sans jamais s'en excuser.</p>
+      </div>
+      <div class="trait-card reveal reveal-delay-1">
+        <div class="trait-num">02</div>
+        <div class="trait-name" data-key="trait2_name">Liberté</div>
+        <div class="trait-kabyle">Tilas</div>
+        <p class="trait-desc" data-key="trait2_desc">Imazighen signifie "hommes libres". Cette liberté est dans chaque pièce, chaque choix esthétique.</p>
+      </div>
+      <div class="trait-card reveal reveal-delay-2">
+        <div class="trait-num">03</div>
+        <div class="trait-name" data-key="trait3_name">Héritage</div>
+        <div class="trait-kabyle">Amezgun</div>
+        <p class="trait-desc" data-key="trait3_desc">Comme un arbre millénaire, ASEKLU est ancré dans 3000 ans d'histoire berbère, mais ses branches touchent la rue d'aujourd'hui.</p>
+      </div>
+      <div class="trait-card reveal">
+        <div class="trait-num">04</div>
+        <div class="trait-name" data-key="trait4_name">Rareté</div>
+        <div class="trait-kabyle">Amengay</div>
+        <p class="trait-desc" data-key="trait4_desc">Petites séries, drops limités. ASEKLU ne s'adresse pas à tout le monde — c'est un choix assumé.</p>
+      </div>
+      <div class="trait-card reveal reveal-delay-1">
+        <div class="trait-num">05</div>
+        <div class="trait-name" data-key="trait5_name">Authenticité</div>
+        <div class="trait-kabyle">Tidett</div>
+        <p class="trait-desc" data-key="trait5_desc">Zéro copie, zéro imitation. Chaque symbole tiré de sources authentiquement kabyles.</p>
+      </div>
+      <div class="trait-card reveal reveal-delay-2">
+        <div class="trait-num">06</div>
+        <div class="trait-name" data-key="trait6_name">Puissance</div>
+        <div class="trait-kabyle">Takuft</div>
+        <p class="trait-desc" data-key="trait6_desc">Une marque qui ne murmure pas. ASEKLU parle fort, se voit de loin, laisse une empreinte.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISUAL IDENTITY -->
+<div class="visual-section" id="visual">
+  <div class="visual-inner">
+    <div class="chip reveal">04 — <span data-key="vis_label">Visual Identity</span></div>
+    <h2 class="reveal" data-key="vis_title">L'identité <em>visuelle</em></h2>
+    <p class="section-intro reveal" data-key="vis_intro">Le logo ASEKLU existe en plusieurs versions pour s'adapter à tous les supports.</p>
+
+    <div class="logo-showcase reveal">
+      <div class="logo-cell" style="background:#004643;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <svg width="200" height="70" viewBox="0 0 200 70"><rect x="2" y="2" width="196" height="66" fill="none" stroke="rgba(250,250,250,.2)" stroke-width="1" rx="2"/><line x1="100" y1="12" x2="100" y2="52" stroke="#FAFAFA" stroke-width="5" stroke-linecap="round"/><line x1="100" y1="12" x2="72" y2="40" stroke="#FAFAFA" stroke-width="5" stroke-linecap="round"/><line x1="100" y1="12" x2="128" y2="40" stroke="#FAFAFA" stroke-width="5" stroke-linecap="round"/><line x1="82" y1="56" x2="118" y2="56" stroke="rgba(250,250,250,.4)" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="logo-wordmark" style="font-size:2rem;color:#FAFAFA;letter-spacing:.3em;">ASEKLU</div>
+          <div style="color:rgba(250,250,250,.4);font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.4em;">ⴰⵙⴻⴽⵍⵓ</div>
+        </div>
+        <div class="logo-label" style="color:rgba(250,250,250,.4);" data-key="logo1_label">Fond vert — Version principale</div>
+      </div>
+      <div class="logo-cell" style="background:#FAFAFA;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <svg width="180" height="60" viewBox="0 0 180 60"><rect x="2" y="2" width="176" height="56" fill="none" stroke="rgba(0,70,67,.15)" stroke-width="1" rx="2"/><line x1="90" y1="10" x2="90" y2="46" stroke="#004643" stroke-width="5" stroke-linecap="round"/><line x1="90" y1="10" x2="64" y2="36" stroke="#004643" stroke-width="5" stroke-linecap="round"/><line x1="90" y1="10" x2="116" y2="36" stroke="#004643" stroke-width="5" stroke-linecap="round"/><line x1="74" y1="50" x2="106" y2="50" stroke="rgba(0,70,67,.3)" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="logo-wordmark" style="font-size:1.8rem;color:#004643;letter-spacing:.3em;">ASEKLU</div>
+          <div style="color:rgba(0,70,67,.35);font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.4em;">ⴰⵙⴻⴽⵍⵓ</div>
+        </div>
+        <div class="logo-label" style="color:rgba(0,70,67,.35);" data-key="logo2_label">Fond blanc — Version claire</div>
+      </div>
+      <div class="logo-cell" style="background:#004643;">
+        <svg width="70" height="70" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" fill="none" stroke="rgba(250,250,250,.2)" stroke-width="2" rx="4"/><line x1="50" y1="16" x2="50" y2="74" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="16" x2="24" y2="50" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="16" x2="76" y2="50" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round"/><line x1="34" y1="82" x2="66" y2="82" stroke="rgba(250,250,250,.4)" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="logo-label" style="color:rgba(250,250,250,.4);" data-key="logo3_label">Icône seule — App / broderie</div>
+      </div>
+      <div class="logo-cell" style="background:#002E2C;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:50px;height:50px;border-radius:50%;background:rgba(250,250,250,.06);border:1px solid rgba(250,250,250,.15);display:flex;align-items:center;justify-content:center;">
+            <svg width="30" height="30" viewBox="0 0 100 100"><line x1="50" y1="10" x2="50" y2="80" stroke="#FAFAFA" stroke-width="10" stroke-linecap="round"/><line x1="50" y1="10" x2="20" y2="50" stroke="#FAFAFA" stroke-width="10" stroke-linecap="round"/><line x1="50" y1="10" x2="80" y2="50" stroke="#FAFAFA" stroke-width="10" stroke-linecap="round"/></svg>
+          </div>
+          <div style="font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:3px;color:rgba(250,250,250,.4);text-transform:uppercase;" data-key="logo4_sub">Avatar</div>
+        </div>
+        <div class="logo-label" style="color:rgba(250,250,250,.3);" data-key="logo4_label">Avatar — Réseaux sociaux</div>
+      </div>
+    </div>
+
+    <div class="chip reveal" style="margin-top:4rem;" data-key="colors_chip">Palette de couleurs</div>
+    <div class="color-row reveal">
+      <div class="color-card"><div class="color-swatch" style="background:#004643;"><span style="position:absolute;bottom:.75rem;right:.75rem;font-family:'Space Mono',monospace;font-size:10px;color:rgba(250,250,250,.5);">#004643</span></div><div class="color-info"><div class="color-name">Cyprus</div><div class="color-role" data-key="c1_role">Couleur principale</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#FAFAFA;border-bottom:1px solid rgba(0,70,67,.1);"><span style="position:absolute;bottom:.75rem;right:.75rem;font-family:'Space Mono',monospace;font-size:10px;color:rgba(0,70,67,.3);">#FAFAFA</span></div><div class="color-info"><div class="color-name">Cloud White</div><div class="color-role" data-key="c2_role">Couleur secondaire</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#002E2C;"><span style="position:absolute;bottom:.75rem;right:.75rem;font-family:'Space Mono',monospace;font-size:10px;color:rgba(250,250,250,.4);">#002E2C</span></div><div class="color-info"><div class="color-name">Deep Forest</div><div class="color-role" data-key="c3_role">Accent sombre</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#4A8A85;"><span style="position:absolute;bottom:.75rem;right:.75rem;font-family:'Space Mono',monospace;font-size:10px;color:rgba(250,250,250,.6);">#4A8A85</span></div><div class="color-info"><div class="color-name">Jade Kabyle</div><div class="color-role" data-key="c4_role">Teinte tertiaire</div></div></div>
+    </div>
+
+    <div class="chip reveal" style="margin-top:4rem;" data-key="typo_chip">Système typographique</div>
+    <div class="type-grid reveal">
+      <div class="type-card">
+        <div class="type-role" data-key="type1_role">Display / Titres</div>
+        <div class="type-sample-display">Playfair<br><em>Display</em></div>
+        <div style="font-size:.85rem;color:var(--text-muted);" data-key="type1_desc"><strong>Playfair Display</strong> — Titres, citations, accents éditoriaux</div>
+        <div class="type-alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz</div>
+      </div>
+      <div class="type-card">
+        <div class="type-role" data-key="type2_role">Corps / Interface</div>
+        <div class="type-sample-body" data-key="type2_sample">DM Sans — propre, moderne et lisible.</div>
+        <div style="font-size:.85rem;color:var(--text-muted);" data-key="type2_desc"><strong>DM Sans</strong> — Textes courants, descriptions, UI</div>
+        <div class="type-alphabet" style="font-family:'DM Sans',sans-serif;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz</div>
+      </div>
+    </div>
+
+    <div class="chip reveal" style="margin-top:4rem;" data-key="assets_chip">Assets & Icônes Tifinagh</div>
+    <div class="assets-grid reveal">
+      <div class="asset-card"><div class="asset-symbol">ⵣ</div><div class="asset-name">Aza</div><div class="asset-meaning" data-key="asset1">Symbole berbère</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⴰⵙⴻⴽⵍⵓ</div><div class="asset-name">Aseklu</div><div class="asset-meaning" data-key="asset2">Nom en Tifinagh</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⵜⵉⴼⵉⵏⴰⵖ</div><div class="asset-name">Tifinagh</div><div class="asset-meaning" data-key="asset3">Écriture ancestrale</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⵉⵣⴻⵎ</div><div class="asset-name">Izem</div><div class="asset-meaning" data-key="asset4">Le lion</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⴰⴷⵔⴰⵔ</div><div class="asset-name">Adrar</div><div class="asset-meaning" data-key="asset5">La montagne</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⵜⵉⵣⵉⵔⵉ</div><div class="asset-name">Tiziri</div><div class="asset-meaning" data-key="asset6">Clair de lune</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⵜⴰⴼⴰⵜ</div><div class="asset-name">Tafat</div><div class="asset-meaning" data-key="asset7">La lumière</div></div>
+      <div class="asset-card"><div class="asset-symbol">ⴰⴽⴰⵍ</div><div class="asset-name">Akal</div><div class="asset-meaning" data-key="asset8">La terre</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGERY -->
+<div class="imagery-section">
+  <div class="imagery-inner">
+    <div class="chip reveal" style="color:rgba(250,250,250,.35);">04.5 — <span data-key="img_label">Brand Imagery</span></div>
+    <h2 class="reveal" style="color:var(--white)" data-key="img_title">L'univers <em style="color:rgba(250,250,250,.3)">visuel</em></h2>
+    <div class="imagery-strip reveal">
+      <div class="img-cell"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt=""/><div class="img-cell-label" data-key="img1_label">Nature — Montagnes</div></div>
+      <div class="img-cell"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80" alt=""/><div class="img-cell-label" data-key="img2_label">Mode — Mannequin</div></div>
+      <div class="img-cell"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt=""/><div class="img-cell-label" data-key="img3_label">Texture — Roche</div></div>
+    </div>
+    <div class="imagery-rules reveal">
+      <div class="imagery-rule"><div class="ir-label" data-key="ir1_label">Mood</div><div class="ir-text" data-key="ir1_text">Organique, authentique, ancré. Nature brute kabyle. Pas de filtres artificiels.</div></div>
+      <div class="imagery-rule"><div class="ir-label" data-key="ir2_label">Couleurs photo</div><div class="ir-text" data-key="ir2_text">Désaturées, contrastées. Cohérentes avec la palette Cyprus.</div></div>
+      <div class="imagery-rule"><div class="ir-label" data-key="ir3_label">Sujets</div><div class="ir-text" data-key="ir3_text">Montagnes kabyles, mannequins urbains. Jamais générique.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VERBAL -->
+<div id="verbal">
+  <div class="section">
+    <div class="chip reveal">05 — <span data-key="verb_label">Verbal Identity</span></div>
+    <h2 class="reveal" data-key="verb_title">La <em>voix</em> de la marque</h2>
+    <div class="verbal-grid">
+      <div class="verbal-card reveal">
+        <div class="verbal-title" data-key="verb1_title">Ton de voix</div>
+        <ul class="verbal-list">
+          <li data-key="verb1_1">Direct et affirmé — jamais hésitant</li>
+          <li data-key="verb1_2">Fier mais pas arrogant</li>
+          <li data-key="verb1_3">Poétique quand il s'agit de culture</li>
+          <li data-key="verb1_4">Court et percutant pour le streetwear</li>
+          <li data-key="verb1_5">Mélange français / kabyle / anglais</li>
+        </ul>
+      </div>
+      <div class="verbal-card reveal reveal-delay-1">
+        <div class="verbal-title" data-key="verb2_title">Mots clés</div>
+        <ul class="verbal-list">
+          <li>Symbole — Signe — Identité</li>
+          <li>Imazighen — Amazigh — Kabylie</li>
+          <li>Héritage — Racines — Ancrage</li>
+          <li>Rare — Limité — Exclusif</li>
+          <li>Rue — Urban — Streetwear</li>
+        </ul>
+      </div>
+      <div class="slogan-big reveal">
+        <div class="slogan-label" data-key="slogan_label">Slogan principal</div>
+        <div class="slogan-text">"Wear your roots."</div>
+        <div class="slogan-fr" data-key="slogan_sub">Porte tes racines. — Porter ASEKLU, c'est honorer l'arbre d'où tu viens.</div>
+      </div>
+      <div class="verbal-card reveal">
+        <div class="verbal-title" data-key="verb3_title">À dire ✓</div>
+        <ul class="verbal-list">
+          <li data-key="verb3_1">"Édition limitée — réserve ta taille"</li>
+          <li data-key="verb3_2">"Chaque pièce raconte une histoire"</li>
+          <li data-key="verb3_3">"Né de la terre kabyle"</li>
+          <li data-key="verb3_4">"Wear your roots — Aseklu ⵣ"</li>
+        </ul>
+      </div>
+      <div class="verbal-card reveal reveal-delay-1">
+        <div class="verbal-title" data-key="verb4_title">À ne jamais dire ✗</div>
+        <ul class="verbal-list">
+          <li data-key="verb4_1">Jamais "pas cher" ou "promo"</li>
+          <li data-key="verb4_2">Pas de comparaisons avec d'autres marques</li>
+          <li data-key="verb4_3">Éviter le language générique mode</li>
+          <li data-key="verb4_4">Pas de majuscules excessives inutiles</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" style="background:var(--cream-dark);">
+  <div class="section-full">
+    <div class="section" style="padding-top:0;padding-bottom:0;">
+      <div class="chip reveal">06 — <span data-key="prod_label">Services / Produits</span></div>
+      <h2 class="reveal" data-key="prod_title">Les <em>collections</em></h2>
+      <div class="products-grid">
+        <div class="product-card reveal">
+          <div class="product-icon">ⵜⵉⴼⵉⵏⴰⵖ</div>
+          <div class="product-name" data-key="p1_name">Collection TIFINAGH</div>
+          <div class="product-kabyle">ⵜⵉⴼⵉⵏⴰⵖ</div>
+          <p class="product-desc" data-key="p1_desc">L'écriture ancestrale berbère brodée sur chaque pièce.</p>
+          <div class="product-tags"><span class="ptag">T-shirts</span><span class="ptag">Hoodies</span><span class="ptag">Caps</span></div>
+        </div>
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-icon">🏔️</div>
+          <div class="product-name" data-key="p2_name">Collection ADRAR</div>
+          <div class="product-kabyle">ⴰⴷⵔⴰⵔ</div>
+          <p class="product-desc" data-key="p2_desc">La montagne kabyle. Ligne outdoor-street brute et authentique.</p>
+          <div class="product-tags"><span class="ptag">Jackets</span><span class="ptag">Cargos</span></div>
+        </div>
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-icon">🌙</div>
+          <div class="product-name" data-key="p3_name">Collection TIZIRI</div>
+          <div class="product-kabyle">ⵜⵉⵣⵉⵔⵉ</div>
+          <p class="product-desc" data-key="p3_desc">Le clair de lune. Pour ceux qui brillent la nuit.</p>
+          <div class="product-tags"><span class="ptag">Sweats</span><span class="ptag">Joggers</span></div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-icon">🦁</div>
+          <div class="product-name" data-key="p4_name">Collection IZEM</div>
+          <div class="product-kabyle">ⵉⵣⴻⵎ</div>
+          <p class="product-desc" data-key="p4_desc">Le lion. Drops ultra-limités pour les vrais.</p>
+          <div class="product-tags"><span class="ptag">Drops limités</span></div>
+        </div>
+        <div class="product-card reveal reveal-delay-1" style="grid-column:span 2;">
+          <div class="product-icon">🧵</div>
+          <div class="product-name" data-key="p5_name">T-shirts Brodés — Produit Phare</div>
+          <div class="product-kabyle">Isalan — Vêtements</div>
+          <p class="product-desc" data-key="p5_desc">T-shirts premium brodés avec les symboles Tifinagh. Éditions limitées, qualité maximale. Commandes en DM Instagram.</p>
+          <div class="product-tags"><span class="ptag" data-key="p5_t1">100% coton premium</span><span class="ptag" data-key="p5_t2">Broderie main</span><span class="ptag" data-key="p5_t3">Édition limitée</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 style="color:var(--white);margin-bottom:1.5rem;" data-key="cta_title">Prêt à <em style="color:rgba(250,250,250,.4)">porter</em> tes racines ?</h2>
+  <p data-key="cta_desc">La marque est construite. Le premier drop arrive. Suis ASEKLU sur Instagram pour être parmi les premiers.</p>
+  <div class="cta-buttons">
+    <button class="btn-primary">@aseklu.official</button>
+    <button class="btn-outline">Be the symbol. ⵣ</button>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-brand-name">ASEKLU</div>
+    <span class="footer-tifinagh">ⴰⵙⴻⴽⵍⵓ</span>
+  </div>
+  <p data-key="footer_doc">Brand Identity Document — 2025</p>
+  <p>Streetwear Amazigh — Kabylie</p>
+</footer>
+
+<script>
+// ─── TRANSLATIONS ────────────────────────────────────────────
+const T = {
+  fr: {
+    nav_sub:"Brand Identity", nav_story:"Histoire", nav_name:"Nom",
+    nav_personality:"Personnalité", nav_visual:"Identité Visuelle",
+    nav_verbal:"Verbal", nav_products:"Produits",
+    hero_pill:"Document de Brand Identity — 2025",
+    hero_sub_title:"Brand Identity",
+    hero_desc:"Ce document présente l'architecture complète de la marque ASEKLU — comme un arbre, des racines jusqu'aux feuilles, pour une cohérence parfaite sur tous les supports.",
+    hero_scroll:"Découvrir",
+    arch_label:"Architecture", arch_title:"Structure de la <em>marque</em>",
+    arch_intro:"La Brand Identity d'ASEKLU repose sur 6 piliers, dont l'Identité Visuelle se décompose en 5 éléments.",
+    arch_root:"Brand Identity", arch_story:"Brand Story", arch_personality_node:"Brand Personality",
+    arch_name_node:"Brand Name", arch_visual_node:"Visual Identity",
+    arch_verbal_node:"Verbal Identity", arch_services_node:"Services / Produits",
+    arch_logo:"Logo Suite", arch_colors:"Color Palette", arch_typo:"Typography",
+    arch_assets:"Assets & Icons", arch_imagery:"Brand Imagery",
+    story_label:"Brand Story", story_title:"L'histoire qui <em>donne vie</em> à la marque",
+    story_p1:"Tout a commencé dans les montagnes de Kabylie, où nos ancêtres plantaient des <strong>Aseklu</strong> — des arbres — comme marqueurs de vie, de mémoire et de territoire depuis des millénaires.",
+    story_p2:"<strong>ASEKLU est né de cette évidence</strong> : comme un arbre, une marque grandit par ses racines. Ce que tu portes dit d'où tu viens, où tu vas, et ce qui te tient debout.",
+    story_p3:"Nous sommes <strong>Imazighen — les hommes libres</strong>. Comme un arbre kabyle, nous avons des racines profondes et des branches qui s'étendent vers le ciel. ASEKLU porte cet héritage dans les rues du monde entier.",
+    story_quote:'"Aseklu n\'est pas une marque. C\'est un signe que tu choisis de porter."',
+    story_cite:"— Fondateurs d'ASEKLU",
+    name_label:"Brand Name", name_title:"Le nom qui <em>porte tout</em>",
+    nf_meaning_label:"Signification", nf_meaning:"L'arbre en Kabyle (Tamazight) — symbole de vie, racines et force",
+    nf_lang_label:"Langue", nf_lang:"Kabyle — Tamazight — Amazigh",
+    nf_genre_label:"Genre", nf_genre:"Masculin — mot rare et distinctif",
+    nf_tifinagh_label:"Écriture Tifinagh",
+    nf_why_label:"Pourquoi ce nom", nf_why:"Court, mémorable. L'arbre est universel : racines, force, croissance. Parfait pour une marque qui vit et grandit.",
+    pers_label:"Brand Personality", pers_title:"Les <em>traits</em> de caractère",
+    trait1_name:"Identité", trait1_desc:"Comme un arbre kabyle, ASEKLU porte ses racines Amazigh fièrement, sans jamais s'en excuser.",
+    trait2_name:"Liberté", trait2_desc:'Imazighen signifie "hommes libres". Cette liberté est dans chaque pièce.',
+    trait3_name:"Héritage", trait3_desc:"Comme un arbre millénaire, ASEKLU est ancré dans 3000 ans d'histoire berbère, mais ses branches touchent la rue d'aujourd'hui.",
+    trait4_name:"Rareté", trait4_desc:"Petites séries, drops limités. ASEKLU ne s'adresse pas à tout le monde.",
+    trait5_name:"Authenticité", trait5_desc:"Zéro copie, zéro imitation. Chaque symbole tiré de sources authentiquement kabyles.",
+    trait6_name:"Puissance", trait6_desc:"Une marque qui ne murmure pas. ASEKLU parle fort, laisse une empreinte.",
+    vis_label:"Visual Identity", vis_title:"L'identité <em>visuelle</em>",
+    vis_intro:"Le logo ASEKLU existe en plusieurs versions pour s'adapter à tous les supports.",
+    logo1_label:"Fond vert — Version principale", logo2_label:"Fond blanc — Version claire",
+    logo3_label:"Icône seule — App / broderie", logo4_sub:"Avatar", logo4_label:"Avatar — Réseaux sociaux",
+    colors_chip:"Palette de couleurs",
+    c1_role:"Couleur principale — Vert forêt Kabylie", c2_role:"Couleur secondaire — Blanc cassé",
+    c3_role:"Accent sombre — Fonds dark", c4_role:"Teinte tertiaire — Textes secondaires",
+    typo_chip:"Système typographique",
+    type1_role:"Display / Titres", type1_desc:"<strong>Playfair Display</strong> — Titres, citations, accents éditoriaux",
+    type2_role:"Corps / Interface", type2_sample:"DM Sans — propre, moderne et lisible.",
+    type2_desc:"<strong>DM Sans</strong> — Textes courants, descriptions, UI",
+    assets_chip:"Assets & Icônes Tifinagh",
+    asset1:"Symbole berbère", asset2:"Nom en Tifinagh", asset3:"Écriture ancestrale",
+    asset4:"Le lion", asset5:"La montagne", asset6:"Clair de lune",
+    asset7:"La lumière", asset8:"La terre",
+    img_label:"Brand Imagery", img_title:"L'univers <em>visuel</em>",
+    img1_label:"Nature — Montagnes", img2_label:"Mode — Mannequin", img3_label:"Texture — Roche",
+    ir1_label:"Mood", ir1_text:"Organique, authentique, ancré. Nature brute kabyle. Pas de filtres artificiels.",
+    ir2_label:"Couleurs photo", ir2_text:"Désaturées, contrastées. Cohérentes avec la palette Cyprus.",
+    ir3_label:"Sujets", ir3_text:"Montagnes kabyles, mannequins urbains. Jamais générique.",
+    verb_label:"Verbal Identity", verb_title:"La <em>voix</em> de la marque",
+    verb1_title:"Ton de voix", verb1_1:"Direct et affirmé — jamais hésitant", verb1_2:"Fier mais pas arrogant",
+    verb1_3:"Poétique quand il s'agit de culture", verb1_4:"Court et percutant pour le streetwear",
+    verb1_5:"Mélange français / kabyle / anglais",
+    verb2_title:"Mots clés",
+    slogan_label:"Slogan principal", slogan_sub:"Porte tes racines. — Porter ASEKLU, c'est honorer l'arbre d'où tu viens.",
+    verb3_title:"À dire ✓", verb3_1:'"Édition limitée — réserve ta taille"', verb3_2:'"Chaque pièce raconte une histoire"',
+    verb3_3:'"Né de la roche kabyle"', verb3_4:'"Wear your roots"',
+    verb4_title:"À ne jamais dire ✗", verb4_1:'Jamais "pas cher" ou "promo"',
+    verb4_2:"Pas de comparaisons avec d'autres marques", verb4_3:"Éviter le language générique mode",
+    verb4_4:"Pas de majuscules excessives inutiles",
+    prod_label:"Services / Produits", prod_title:"Les <em>collections</em>",
+    p1_name:"Collection TIFINAGH", p1_desc:"L'écriture ancestrale berbère brodée sur chaque pièce.",
+    p2_name:"Collection ADRAR", p2_desc:"La montagne kabyle. Ligne outdoor-street brute et authentique.",
+    p3_name:"Collection TIZIRI", p3_desc:"Le clair de lune. Pour ceux qui brillent la nuit.",
+    p4_name:"Collection IZEM", p4_desc:"Le lion. Drops ultra-limités pour les vrais.",
+    p5_name:"T-shirts Brodés — Produit Phare", p5_desc:"T-shirts premium brodés avec les symboles Tifinagh. Commandes en DM Instagram.",
+    p5_t1:"100% coton premium", p5_t2:"Broderie main", p5_t3:"Édition limitée",
+    cta_title:"Prêt à <em style='color:rgba(250,250,250,.4)'>porter</em> tes racines ?",
+    cta_desc:"La marque a des racines solides. Le premier drop arrive. Suis ASEKLU sur Instagram.",
+    footer_doc:"Brand Identity Document — 2025"
+  },
+
+  en: {
+    nav_sub:"Brand Identity", nav_story:"Story", nav_name:"Name",
+    nav_personality:"Personality", nav_visual:"Visual Identity",
+    nav_verbal:"Verbal", nav_products:"Products",
+    hero_pill:"Brand Identity Document — 2025",
+    hero_sub_title:"Brand Identity",
+    hero_desc:"This document presents the complete brand architecture of ASEKLU — from foundations to visual identity, for perfect consistency across all channels.",
+    hero_scroll:"Discover",
+    arch_label:"Architecture", arch_title:"Brand <em>Structure</em>",
+    arch_intro:"ASEKLU's Brand Identity rests on 6 core pillars, with Visual Identity broken down into 5 distinct elements.",
+    arch_root:"Brand Identity", arch_story:"Brand Story", arch_personality_node:"Brand Personality",
+    arch_name_node:"Brand Name", arch_visual_node:"Visual Identity",
+    arch_verbal_node:"Verbal Identity", arch_services_node:"Services / Products",
+    arch_logo:"Logo Suite", arch_colors:"Color Palette", arch_typo:"Typography",
+    arch_assets:"Assets & Icons", arch_imagery:"Brand Imagery",
+    story_label:"Brand Story", story_title:"The story that <em>brings the brand to life</em>",
+    story_p1:"It all began in the mountains of Kabylie, where our ancestors planted <strong>Aseklu</strong> — trees — as markers of life, memory and territory for thousands of years.",
+    story_p2:"<strong>ASEKLU was born from this truth</strong>: like a tree, a brand grows through its roots. What you wear tells where you come from, where you're going, and what keeps you standing.",
+    story_p3:"We are <strong>Imazighen — the free people</strong>. Like a Kabyle tree, we have deep roots and branches that reach the sky. ASEKLU carries this heritage into the streets of the world.",
+    story_quote:'"Aseklu is not a brand. It\'s a sign you choose to wear."',
+    story_cite:"— ASEKLU Founders",
+    name_label:"Brand Name", name_title:"The name that <em>carries everything</em>",
+    nf_meaning_label:"Meaning", nf_meaning:"The tree in Kabyle (Tamazight) — symbol of life, roots and strength",
+    nf_lang_label:"Language", nf_lang:"Kabyle — Tamazight — Amazigh",
+    nf_genre_label:"Gender", nf_genre:"Masculine — rare and distinctive word",
+    nf_tifinagh_label:"Tifinagh Script",
+    nf_why_label:"Why this name", nf_why:"Short, memorable. The tree is universal: roots, strength, growth. Perfect for a brand that lives and grows.",
+    pers_label:"Brand Personality", pers_title:"The brand's <em>character traits</em>",
+    trait1_name:"Identity", trait1_desc:"Proud, unapologetic. ASEKLU carries its Amazigh roots without filters.",
+    trait2_name:"Freedom", trait2_desc:'Imazighen means "free people". That freedom lives in every piece.',
+    trait3_name:"Heritage", trait3_desc:"Rooted in 3000 years of Berber history, reinterpreted for today's streets.",
+    trait4_name:"Rarity", trait4_desc:"Small runs, limited drops. ASEKLU is not for everyone — by design.",
+    trait5_name:"Authenticity", trait5_desc:"Zero copies, zero imitation. Every symbol from genuine Kabyle sources.",
+    trait6_name:"Power", trait6_desc:"A brand that doesn't whisper. ASEKLU speaks loud and leaves a mark.",
+    vis_label:"Visual Identity", vis_title:"The <em>visual</em> identity",
+    vis_intro:"The ASEKLU logo exists in multiple versions to adapt to every medium.",
+    logo1_label:"Green bg — Main version", logo2_label:"White bg — Light version",
+    logo3_label:"Icon only — App / embroidery", logo4_sub:"Avatar", logo4_label:"Avatar — Social media",
+    colors_chip:"Color Palette",
+    c1_role:"Primary color — Kabylie Green", c2_role:"Secondary — Off White",
+    c3_role:"Dark accent — Dark backgrounds", c4_role:"Tertiary tint — Secondary text",
+    typo_chip:"Typography System",
+    type1_role:"Display / Headings", type1_desc:"<strong>Playfair Display</strong> — Headings, quotes, editorial accents",
+    type2_role:"Body / Interface", type2_sample:"DM Sans — clean, modern and readable.",
+    type2_desc:"<strong>DM Sans</strong> — Body text, descriptions, UI",
+    assets_chip:"Assets & Tifinagh Icons",
+    asset1:"Berber symbol", asset2:"Name in Tifinagh", asset3:"Ancestral script",
+    asset4:"The lion", asset5:"The mountain", asset6:"Moonlight",
+    asset7:"The light", asset8:"The earth",
+    img_label:"Brand Imagery", img_title:"The <em>visual</em> universe",
+    img1_label:"Nature — Mountains", img2_label:"Fashion — Model", img3_label:"Texture — Rock",
+    ir1_label:"Mood", ir1_text:"Dark, authentic, raw. No artificial filters.",
+    ir2_label:"Photo colors", ir2_text:"Desaturated, high contrast. Consistent with the Cyprus palette.",
+    ir3_label:"Subjects", ir3_text:"Kabyle mountains, urban models. Never generic, always rooted.",
+    verb_label:"Verbal Identity", verb_title:"The brand's <em>voice</em>",
+    verb1_title:"Tone of voice", verb1_1:"Direct and assertive — never hesitant", verb1_2:"Proud but not arrogant",
+    verb1_3:"Poetic when it comes to culture", verb1_4:"Short and punchy for streetwear",
+    verb1_5:"Mix of French / Kabyle / English",
+    verb2_title:"Key words",
+    slogan_label:"Main slogan", slogan_sub:"Be the symbol. — Wearing ASEKLU means honoring the tree you come from.",
+    verb3_title:"Say ✓", verb3_1:'"Limited edition — reserve your size"', verb3_2:'"Every piece tells a story"',
+    verb3_3:'"Born from the Kabyle tree"', verb3_4:'"Wear your roots"',
+    verb4_title:"Never say ✗", verb4_1:'Never "cheap" or "sale"',
+    verb4_2:"No comparisons with other brands", verb4_3:"Avoid generic fashion language",
+    verb4_4:"No unnecessary excessive caps",
+    prod_label:"Services / Products", prod_title:"The <em>collections</em>",
+    p1_name:"Collection TIFINAGH", p1_desc:"Ancestral Berber script embroidered on every piece.",
+    p2_name:"Collection ADRAR", p2_desc:"The Kabyle mountain. Raw outdoor-street aesthetic.",
+    p3_name:"Collection TIZIRI", p3_desc:"The moonlight. For those who shine at night.",
+    p4_name:"Collection IZEM", p4_desc:"The lion. Ultra-limited drops for the real ones.",
+    p5_name:"Embroidered T-shirts — Flagship Product", p5_desc:"Premium t-shirts embroidered with Tifinagh symbols. Orders via Instagram DM.",
+    p5_t1:"100% premium cotton", p5_t2:"Hand embroidery", p5_t3:"Limited edition",
+    cta_title:"Ready to <em style='color:rgba(250,250,250,.4)'>wear</em> your roots?",
+    cta_desc:"The roots are strong. The first drop is coming. Follow ASEKLU on Instagram to be among the first.",
+    footer_doc:"Brand Identity Document — 2025"
+  },
+
+  ar: {
+    nav_sub:"هوية العلامة التجارية", nav_story:"القصة", nav_name:"الاسم",
+    nav_personality:"الشخصية", nav_visual:"الهوية البصرية",
+    nav_verbal:"الهوية اللفظية", nav_products:"المنتجات",
+    hero_pill:"وثيقة هوية العلامة التجارية — 2025",
+    hero_sub_title:"هوية العلامة التجارية",
+    hero_desc:"هذه الوثيقة تقدّم البنية الكاملة لعلامة ASEKLU — من الأسس إلى الهوية البصرية، لضمان الاتساق الكامل على جميع الوسائط.",
+    hero_scroll:"اكتشف",
+    arch_label:"الهيكل", arch_title:"بنية <em>العلامة</em>",
+    arch_intro:"تقوم هوية علامة ASEKLU على 6 ركائز أساسية، تنقسم الهوية البصرية منها إلى 5 عناصر.",
+    arch_root:"هوية العلامة", arch_story:"قصة العلامة", arch_personality_node:"شخصية العلامة",
+    arch_name_node:"اسم العلامة", arch_visual_node:"الهوية البصرية",
+    arch_verbal_node:"الهوية اللفظية", arch_services_node:"الخدمات / المنتجات",
+    arch_logo:"مجموعة الشعار", arch_colors:"لوحة الألوان", arch_typo:"الخطوط",
+    arch_assets:"الأصول والأيقونات", arch_imagery:"صور العلامة",
+    story_label:"قصة العلامة", story_title:"القصة التي <em>تمنح الحياة</em> للعلامة",
+    story_p1:"كل شيء بدأ في جبال القبائل، حيث زرع أجدادنا <strong>الأسيكلو</strong> — الأشجار — كعلامات للحياة والذاكرة والأرض منذ آلاف السنين.",
+    story_p2:"<strong>وُلد ASEKLU من هذه الحقيقة</strong>: كالشجرة، العلامة التجارية تنمو بجذورها. ما تلبسه يقول من أين أتيت وما يبقيك واقفاً.",
+    story_p3:"نحن <strong>الأمازيغ — الأحرار</strong>. كشجرة القبائل، لنا جذور عميقة وأغصان تمتد نحو السماء. ASEKLU يحمل هذا الإرث في شوارع العالم.",
+    story_quote:'"أسيكلو ليست علامة تجارية. إنها شجرة تختار أن تجعلها تنمو."',
+    story_cite:"— مؤسسو ASEKLU",
+    name_label:"اسم العلامة", name_title:"الاسم الذي <em>يحمل كل شيء</em>",
+    nf_meaning_label:"المعنى", nf_meaning:"الشجرة بالقبائلية (تامازيغت) — رمز الحياة والجذور والقوة",
+    nf_lang_label:"اللغة", nf_lang:"القبائلية — تامازيغت — الأمازيغية",
+    nf_genre_label:"الجنس", nf_genre:"مذكر — كلمة نادرة ومميزة",
+    nf_tifinagh_label:"الكتابة تيفيناغ",
+    nf_why_label:"لماذا هذا الاسم", nf_why:"قصير، لا يُنسى، معناه عالمي، ومتناسق مع هوية العلامة الشارعية.",
+    pers_label:"شخصية العلامة", pers_title:"<em>سمات</em> الشخصية",
+    trait1_name:"الهوية", trait1_desc:"فخورة وصريحة. ASEKLU يحمل أصوله الأمازيغية دون اعتذار.",
+    trait2_name:"الحرية", trait2_desc:'أمازيغ تعني "الأحرار". هذه الحرية في كل قطعة.',
+    trait3_name:"الإرث", trait3_desc:"متجذر في 3000 سنة من التاريخ البربري، معاد تفسيره للشوارع.",
+    trait4_name:"الندرة", trait4_desc:"إصدارات محدودة. ASEKLU ليس للجميع — وهذا اختيار مقصود.",
+    trait5_name:"الأصالة", trait5_desc:"لا تقليد ولا نسخ. كل رمز مأخوذ من مصادر قبائلية أصيلة.",
+    trait6_name:"القوة", trait6_desc:"علامة لا تهمس. ASEKLU تتكلم بصوت عالٍ وتترك أثراً.",
+    vis_label:"الهوية البصرية", vis_title:"الهوية <em>البصرية</em>",
+    vis_intro:"يتوفر شعار ASEKLU في عدة نسخ لتناسب جميع الوسائط.",
+    logo1_label:"خلفية خضراء — النسخة الرئيسية", logo2_label:"خلفية بيضاء — النسخة الفاتحة",
+    logo3_label:"أيقونة فقط — تطبيق / تطريز", logo4_sub:"أفاتار", logo4_label:"أفاتار — وسائل التواصل",
+    colors_chip:"لوحة الألوان",
+    c1_role:"اللون الرئيسي — أخضر القبائل", c2_role:"اللون الثانوي — أبيض ناعم",
+    c3_role:"لهجة داكنة — الخلفيات الداكنة", c4_role:"اللون الثالث — النصوص الثانوية",
+    typo_chip:"نظام الخطوط",
+    type1_role:"العناوين الكبيرة", type1_desc:"<strong>Playfair Display</strong> — العناوين والاقتباسات",
+    type2_role:"نص الجسم / الواجهة", type2_sample:"DM Sans — نظيف وحديث وسهل القراءة.",
+    type2_desc:"<strong>DM Sans</strong> — النصوص والأوصاف وعناصر الواجهة",
+    assets_chip:"الأصول وأيقونات تيفيناغ",
+    asset1:"رمز أمازيغي", asset2:"الاسم بتيفيناغ", asset3:"الكتابة الأصلية",
+    asset4:"الأسد", asset5:"الجبل", asset6:"ضوء القمر",
+    asset7:"النور", asset8:"الأرض",
+    img_label:"صور العلامة", img_title:"عالم <em>الصور</em>",
+    img1_label:"الطبيعة — الجبال", img2_label:"الموضة — العارض", img3_label:"القوام — الصخر",
+    ir1_label:"الجو العام", ir1_text:"داكن، أصيل، خام. بدون فلاتر مصطنعة.",
+    ir2_label:"ألوان الصور", ir2_text:"ألوان مخففة وعالية التباين. متسقة مع لوحة Cyprus.",
+    ir3_label:"المواضيع", ir3_text:"جبال القبائل، عارضون عصريون. لا شيء مبتذل.",
+    verb_label:"الهوية اللفظية", verb_title:"<em>صوت</em> العلامة",
+    verb1_title:"نبرة الصوت", verb1_1:"مباشر وحازم — لا تردد", verb1_2:"فخور لكن ليس متعجرفاً",
+    verb1_3:"شاعري عند الحديث عن الثقافة", verb1_4:"قصير وقوي للستريتوير",
+    verb1_5:"مزيج من الفرنسية / القبائلية / الإنجليزية",
+    verb2_title:"الكلمات المفتاحية",
+    slogan_label:"الشعار الرئيسي", slogan_sub:"احمل جذورك. — ارتداء ASEKLU يعني تكريم الشجرة التي أتيت منها.",
+    verb3_title:"قُل ✓", verb3_1:'"إصدار محدود — احجز مقاسك"', verb3_2:'"كل قطعة تحكي قصة"',
+    verb3_3:'"وُلد من صخر القبائل"', verb3_4:'"Wear your roots"',
+    verb4_title:"لا تقل أبداً ✗", verb4_1:'لا تقل "رخيص" أو "تخفيض"',
+    verb4_2:"لا مقارنة مع علامات أخرى", verb4_3:"تجنب اللغة الموضة المبتذلة",
+    verb4_4:"لا أحرف كبيرة مبالغ فيها",
+    prod_label:"الخدمات / المنتجات", prod_title:"<em>المجموعات</em>",
+    p1_name:"مجموعة TIFINAGH", p1_desc:"الكتابة الأمازيغية الأصلية مطرزة على كل قطعة.",
+    p2_name:"مجموعة ADRAR", p2_desc:"جبل القبائل. خط ستريت خارجي خام وأصيل.",
+    p3_name:"مجموعة TIZIRI", p3_desc:"ضوء القمر. لمن يتألقون في الليل.",
+    p4_name:"مجموعة IZEM", p4_desc:"الأسد. إصدارات نادرة للحقيقيين فقط.",
+    p5_name:"تيشيرتات مطرزة — المنتج الرئيسي", p5_desc:"تيشيرتات مميزة مطرزة برموز تيفيناغ. الطلبات عبر DM إنستغرام.",
+    p5_t1:"قطن %100 مميز", p5_t2:"تطريز يدوي", p5_t3:"إصدار محدود",
+    cta_title:"مستعد <em style='color:rgba(250,250,250,.4)'>لحمل</em> جذورك؟",
+    cta_desc:"العلامة جاهزة. الإصدار الأول قادم. تابع ASEKLU على إنستغرام لتكون من الأوائل.",
+    footer_doc:"وثيقة هوية العلامة — 2025"
+  },
+
+  tz: {
+    nav_sub:"Tignawt n tmarka", nav_story:"Tamaḍalt", nav_name:"Isem",
+    nav_personality:"Tiddukla", nav_visual:"Tignawt Tazrant",
+    nav_verbal:"Taywalt", nav_products:"Isalan",
+    hero_pill:"Amawal n Tignawt n Tmarka — 2025",
+    hero_sub_title:"Tignawt n Tmarka",
+    hero_desc:"Adlis-a d-yesskan tazwara n tmarka ASEKLU — seg tnila ar tignawt tazrant, i wudem yal tmedwin.",
+    hero_scroll:"Af ɣer daxel",
+    arch_label:"Timiḍelt", arch_title:"Taseddast n <em>tmarka</em>",
+    arch_intro:"Tignawt n tmarka ASEKLU tella ɣef 6 n tallatin timilant, tignawt tazrant tettwaffeɣ ɣer 5 n yiferdisen.",
+    arch_root:"Tignawt n Tmarka", arch_story:"Tamaḍalt", arch_personality_node:"Tiddukla",
+    arch_name_node:"Isem n Tmarka", arch_visual_node:"Tignawt Tazrant",
+    arch_verbal_node:"Taywalt", arch_services_node:"Tigawt / Isalan",
+    arch_logo:"Aseklu Logo", arch_colors:"Tifrawin n Yini", arch_typo:"Tuqqna",
+    arch_assets:"Iferdisen & Isnas", arch_imagery:"Tizlatin",
+    story_label:"Tamaḍalt", story_title:"Tamaḍalt i d-<em>yefkan tudert</em> i tmarka",
+    story_p1:"Kull-ayi ibda deg idurrar n Tmaziɣt, dagi i d-ibdan izermanen-nneɣ <strong>Aseklu</strong> — yiferdisen — deg wezru seg waṭas n iseggasen.",
+    story_p2:"<strong>ASEKLU d-yuli seg tmedlalt-a</strong>: alistay d aseklu. Ma tlabseḍ yettmeslay fell-ak send tuɣalin n imi-k.",
+    story_p3:"Nekni d <strong>Imazighen — Irgazen n Tlelli</strong>. Yiwen wamek n tidduklawin yellan deg umaḍal, i d-yettwassnen ɣer iḍrimen n ass-a.",
+    story_quote:'"ASEKLU mačči d tmarka kan. D aseklu i txeyyeḍ ad t-tessiḍeɛ."',
+    story_cite:"— Isfennen n ASEKLU",
+    name_label:"Isem n Tmarka", name_title:"Isem i d-<em>yezdin kull-ayi</em>",
+    nf_meaning_label:"Amawal", nf_meaning:"Aseklu / Iferd ameqran deg Taqbaylit (Tamaziɣt)",
+    nf_lang_label:"Tutlayt", nf_lang:"Taqbaylit — Tamaziɣt — Tamazight",
+    nf_genre_label:"Asal", nf_genre:"Amalay — Awal amezwaru d yettwafen",
+    nf_tifinagh_label:"Tira Tifinagh",
+    nf_why_label:"Ayɣer isem-a", nf_why:"Aẓar, yettuɣal f yiwen, amawal-is d amalay, iqaben ADN n tmarka.",
+    pers_label:"Tiddukla n Tmarka", pers_title:"<em>Ilugan</em> n tiddukla",
+    trait1_name:"Tignawt", trait1_desc:"Tafxirt, tezdeɣ. ASEKLU tettaɣ aẓar-is Amaziɣ s wudem ameẓẓan.",
+    trait2_name:"Tlelli", trait2_desc:'Imazighen amawal-is "Irgazen n Tlelli". Tlelli-yagi tella deg yal alistay.',
+    trait3_name:"Amazan", trait3_desc:"Yezdeɣ deg 3000 n iseggasen n umazruy Amaziɣ, d-yettwassin i iḍrimen n ass-a.",
+    trait4_name:"Amuzzu", trait4_desc:"Tisurayin tizeɣreḍ, drops imḥeqraqen. ASEKLU mačči i yal yiwen.",
+    trait5_name:"Asekkan", trait5_desc:"Ulac tanɣalt, ulac tallelt. Yal aseklu seg tlemmast n Taqbaylit.",
+    trait6_name:"Tazmert", trait6_desc:"Tamarka i ur d-tettmeslayḍ s iɣir. ASEKLU tettmeslay aksum, tettaɣ sin.",
+    vis_label:"Tignawt Tazrant", vis_title:"Tignawt <em>tazrant</em>",
+    vis_intro:"Aseklu n ASEKLU yella deg waṭas n tsurifin i yal tmedwin.",
+    logo1_label:"Ṭṭerran azegzaw — Tusurift tameqqrant", logo2_label:"Ṭṭerran amellal — Tusurift tafawent",
+    logo3_label:"Aseklu kan — App / Amḍal", logo4_sub:"Avatar", logo4_label:"Avatar — Inig n Usqamu",
+    colors_chip:"Tifrawin n Yini",
+    c1_role:"Aẓerwal anamur — Azegzaw n Tmaziɣt", c2_role:"Aẓerwal wis-sin — Amellal",
+    c3_role:"Azemmur aqerru — Iḍarren iderman", c4_role:"Aẓerwal wis-tlata — Izwiren",
+    typo_chip:"Agrakal n Tuqqna",
+    type1_role:"Izwiren imeqqranen", type1_desc:"<strong>Playfair Display</strong> — Izwiren, tifranin, ilugan n umeslay",
+    type2_role:"Amawal / Tawuri", type2_sample:"DM Sans — uffir, amaynut d d-ittwaqran.",
+    type2_desc:"<strong>DM Sans</strong> — Amawal n wungal, ilugan, tawuri",
+    assets_chip:"Iferdisen & Isnas Tifinagh",
+    asset1:"Aseklu Amaziɣ", asset2:"Isem s Tifinagh", asset3:"Tira n zzman",
+    asset4:"Izem", asset5:"Adrar", asset6:"Tiziri",
+    asset7:"Tafat", asset8:"Akal",
+    img_label:"Tizlatin n Tmarka", img_title:"Tallit <em>n tizlatin</em>",
+    img1_label:"Tallalt — Idurrar", img2_label:"Alwan — Amawal", img3_label:"Twennaḍt — Azru",
+    ir1_label:"Tiwennaḍt", ir1_text:"Tamqrant, asekkan, d-yettuɣen. Ulac ifilter imeslay.",
+    ir2_label:"Yini n tizlatin", ir2_text:"Tifrawin tizmilnin. Iqaben s tallit n Cyprus.",
+    ir3_label:"Isutar", ir3_text:"Idurrar n Tmaziɣt, imawalen n tẓuri. Ulac awal ameqqran.",
+    verb_label:"Taywalt", verb_title:"<em>Tamara</em> n tmarka",
+    verb1_title:"Tebgit n umslay", verb1_1:"Ameẓẓan d unamur — ulac tanɣalt", verb1_2:"Tafxirt mačči tuɣal",
+    verb1_3:"Tamedyazt seld tiddukla n yidles", verb1_4:"Aqerruc d yeffus i tstreetwear",
+    verb1_5:"Tiberrakin: Tafrensist / Taqbaylit / Tanglizit",
+    verb2_title:"Awalen imeqqranen",
+    slogan_label:"Ameslay anamur", slogan_sub:"Ili d aseklu. — Lbes ASEKLU, tiliḍ d aseklu.",
+    verb3_title:"Ini ✓", verb3_1:'"Amḥeqraq — Yemmal aɣrum-ik"', verb3_2:'"Yal alistay yessawel tamaḍalt"',
+    verb3_3:'"D-yuli seg wezru n Tmaziɣt"', verb3_4:'"Wear your roots"',
+    verb4_title:"Ur tiniḍ ara ✗", verb4_1:'Ur tiniḍ "aẓuzur" neɣ "promo"',
+    verb4_2:"Ulac asdiy d yimarka nniḍen", verb4_3:"Ur testeɛmileḍ awal n lawan ameqqran",
+    verb4_4:"Ulac imalen imeqqranen mbeɛd",
+    prod_label:"Tigawt / Isalan", prod_title:"<em>Tisurifin</em>",
+    p1_name:"Tusurift TIFINAGH", p1_desc:"Tira Tamaziɣt tamezwarut d-tettwamḍalen ɣef yal alistay.",
+    p2_name:"Tusurift ADRAR", p2_desc:"Adrar n Tmaziɣt. Asuddem n street-adrar ameẓẓan.",
+    p3_name:"Tusurift TIZIRI", p3_desc:"Tiziri. I wid i d-yettbanen deg yiḍ.",
+    p4_name:"Tusurift IZEM", p4_desc:"Izem. Drops imḥeqraqen i win ameɣna.",
+    p5_name:"Tricotats d-yettwamḍalen — Amahil Anamur", p5_desc:"Tricotats imeqqranen d-yettwamḍalen s yiferdisen n Tifinagh. Aɣ ɣer DM Instagram.",
+    p5_t1:"Kṭun %100 ameqqran", p5_t2:"Amadal afus", p5_t3:"Amḥeqraq",
+    cta_title:"Tejhed <em style='color:rgba(250,250,250,.4)'>ad telbeḍ</em> aseklu?",
+    cta_desc:"Tmarka tejhed. Amḥeqraq amezwaru d-yusa. Ḍerreɛ ASEKLU ɣef Instagram.",
+    footer_doc:"Amawal n Tignawt n Tmarka — 2025"
+  }
+};
+
+// ─── LANG ENGINE ─────────────────────────────────────────────
+let currentLang = 'fr';
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = T[lang];
+
+  // direction
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', lang);
+
+  // update all keyed elements
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+  });
+
+  // active button
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim().toLowerCase().startsWith(lang));
+  });
+}
+
+// ─── PROGRESS BAR ─────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// ─── REVEAL ───────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
